@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f5ef">
+  <title>Конверты — планировщик бюджета</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Конверты, на главную">
+        <span class="brand-mark" aria-hidden="true">сом</span>
+        <span>конверты</span>
+      </a>
+      <label class="month-picker" for="monthInput">
+        <span>Период</span>
+        <input id="monthInput" type="month" aria-label="Выберите месяц">
+      </label>
+    </header>
+
+    <section class="intro" id="top">
+      <div>
+        <p class="eyebrow">Личные финансы</p>
+        <h1>Планируй.</h1>
+        <p class="intro-copy">Распределяй бюджет по категориям и учитывай расходы за месяц.</p>
+      </div>
+    </section>
+
+    <section class="summary" aria-label="Сводка бюджета">
+      <article class="summary-card summary-main">
+        <div class="summary-heading">
+          <span>Запланировано</span>
+          <span class="summary-icon" aria-hidden="true">↗</span>
+        </div>
+        <strong id="totalLimit">0 сом</strong>
+        <div class="overall-track" aria-hidden="true"><span id="overallProgress"></span></div>
+        <div class="summary-foot"><span>Использовано</span><span id="overallPercent">0%</span></div>
+      </article>
+      <article class="summary-card">
+        <div class="summary-heading"><span>Потрачено</span><span class="mini-dot spent-dot"></span></div>
+        <strong id="totalSpent">0 сом</strong>
+        <p>За выбранный месяц</p>
+      </article>
+      <article class="summary-card">
+        <div class="summary-heading"><span>Осталось</span><span class="mini-dot left-dot"></span></div>
+        <strong id="totalRemaining">0 сом</strong>
+        <p>В пределах лимитов</p>
+      </article>
+    </section>
+
+    <div class="content-grid">
+      <section class="panel envelopes-panel" aria-labelledby="envelopesTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Твои категории</p>
+            <h2 id="envelopesTitle">Конверты</h2>
+          </div>
+          <span class="counter" id="categoryCount">0 категорий</span>
+        </div>
+        <div class="envelope-grid" id="categoriesList"></div>
+        <div class="empty-state" id="emptyCategories" hidden>
+          <span class="empty-icon" aria-hidden="true">＋</span>
+          <strong>Пока нет конвертов</strong>
+          <p>Добавь категорию и задай ей лимит.</p>
+        </div>
+      </section>
+
+      <aside class="side-column">
+        <section class="panel form-panel" aria-labelledby="expenseTitle">
+          <p class="eyebrow">Записать покупку</p>
+          <h2 id="expenseTitle">Новый расход</h2>
+          <form id="expenseForm" class="stack-form">
+            <label>Конверт
+              <select id="expenseCategory" required></select>
+            </label>
+            <label>Сумма, сом
+              <input id="expenseAmount" type="number" min="0.01" step="0.01" placeholder="Например, 850" required>
+            </label>
+            <label>Комментарий <span class="optional">необязательно</span>
+              <input id="expenseNote" type="text" maxlength="60" placeholder="На что потрачено">
+            </label>
+            <label>Дата
+              <input id="expenseDate" type="date" required>
+            </label>
+            <button class="button button-dark" type="submit">Добавить расход <span aria-hidden="true">↗</span></button>
+            <p class="form-message" id="expenseMessage" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section class="panel form-panel category-form-panel" aria-labelledby="categoryTitle">
+          <p class="eyebrow">Распредели бюджет</p>
+          <h2 id="categoryTitle">Новый конверт</h2>
+          <form id="categoryForm" class="stack-form">
+            <label>Название
+              <input id="categoryName" type="text" maxlength="32" placeholder="Например, Кафе" required>
+            </label>
+            <label>Лимит, сом
+              <input id="categoryLimit" type="number" min="0.01" step="0.01" placeholder="Например, 5000" required>
+            </label>
+            <button class="button button-light" type="submit"><span aria-hidden="true">＋</span> Создать конверт</button>
+            <p class="form-message" id="categoryMessage" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+      </aside>
+    </div>
+
+    <section class="panel history-panel" aria-labelledby="historyTitle">
+      <div class="section-heading history-heading">
+        <div>
+          <p class="eyebrow">Последние записи</p>
+          <h2 id="historyTitle">История расходов</h2>
+        </div>
+        <span class="history-count" id="historyCount">0 записей</span>
+      </div>
+      <div class="history-list" id="historyList"></div>
+      <div class="history-empty" id="emptyHistory" hidden>
+        <span aria-hidden="true">☼</span> За этот месяц расходов пока нет.
+      </div>
+    </section>
+
+    <footer class="footer">
+    </footer>
+  </main>
+</body>
+</html>
